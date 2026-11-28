@@ -147,8 +147,20 @@ in {
   # Cursor-sized buffers GBM refuses fall back to Vulkan (an error line each:
   # harmless). If a nixpkgs bump makes it fail to apply, refresh it against the
   # new source.
+  # gamescope-pipewire-max-size.patch: a cap on the PipeWire capture size (set
+  # by gaming-session-run to 1080p, what Steam records at), so recording copies
+  # a 1080p frame instead of a 4K one; see the patch header.
+  # gamescope-pipewire-steam-scale.patch: the stream's scale hint relative to
+  # Steam's 1080p screen, not the 4K output; Steam crops recordings by it and
+  # kept only the top-left quarter.
   programs.gamescope.package = pkgs.gamescope.overrideAttrs (old: {
-    patches = (old.patches or []) ++ [./gamescope-nvidia-gbm-scanout.patch];
+    patches =
+      (old.patches or [])
+      ++ [
+        ./gamescope-nvidia-gbm-scanout.patch
+        ./gamescope-pipewire-max-size.patch
+        ./gamescope-pipewire-steam-scale.patch
+      ];
   });
 
   systemd.services.gaming-session = {

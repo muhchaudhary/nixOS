@@ -56,17 +56,10 @@
     meta.license = pkgs.lib.licenses.mit;
   };
 in {
+  # STEAM_EXTRA_LD_PRELOAD: picked up by the Steam package's profile (steam.nix).
   environment.etc."gaming-mode/env".text = ''
     mkdir -p "$HOME/.local/state/nv-egpu-buddy"
     export EGPU_TFP=1
     export STEAM_EXTRA_LD_PRELOAD='${steam-ui-fix}/lib/$PLATFORM/libegpu-steam-ui.so'
   '';
-
-  programs.steam.package = pkgs.steam.override {
-    extraProfile = ''
-      if [ -n "''${STEAM_EXTRA_LD_PRELOAD:-}" ]; then
-        export LD_PRELOAD="$STEAM_EXTRA_LD_PRELOAD''${LD_PRELOAD:+:$LD_PRELOAD}"
-      fi
-    '';
-  };
 }

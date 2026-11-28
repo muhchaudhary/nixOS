@@ -54,6 +54,13 @@ export STEAM_MULTIPLE_XWAYLANDS=1 PROTON_ENABLE_HDR=1 DXVK_HDR=1
 # Scanout buffers from GBM instead of Vulkan: on NVIDIA, Vulkan-allocated ones
 # show up corrupted at 4K (gamescope#2309; gamescope-nvidia-gbm-scanout.patch).
 export gamescope_drm_gbm_scanout=1
+# Game recording: Steam encodes at no more than its UI's resolution, which it
+# keeps at 1080p on a 4K TV (even with "Automatically Set Resolution" off), and
+# over shared memory (no DMA-BUF on NVIDIA) copies every frame through the CPU.
+# Capped at 1080p, gamescope scales on the GPU and the frame Steam copies is a
+# quarter the size of a 4K one; a lower "Maximum video height" Steam requests
+# itself (gamescope-pipewire-max-size.patch).
+export gamescope_pipewire_max_width=1920 gamescope_pipewire_max_height=1080
 
 # Output and mode, as the desktop had them (written by the gaming-session
 # launcher). Without it gamescope picks a connected output's preferred mode.
@@ -65,16 +72,21 @@ if read -r name w h r <"$state/session-output" 2>/dev/null; then
 fi
 # --hide-cursor-delay: the cursor hides after 3 s idle, as on SteamOS.
 gamescope_args=(-e --xwayland-count 2 --mangoapp --hdr-enabled --hide-cursor-delay 3000)
+# -pipewire-dmabuf: game recording takes gamescope's capture as GPU buffers
+# (DMA-BUF), not copies through the CPU; Steam never tried DMA-BUF here
+# without it ("dmabuf: 0" in its streaming_log.txt).
+steam_args=(-gamepadui -steamos3 -pipewire-dmabuf)
 
-# Trial knob (no rebuild between tests): may replace gamescope_args, or unset
-# variables from /etc/gaming-mode/env (e.g. STEAM_EXTRA_LD_PRELOAD).
+# Trial knob (no rebuild between tests): may replace gamescope_args or
+# steam_args (e.g. drop -pipewire-dmabuf), or unset variables from
+# /etc/gaming-mode/env (e.g. STEAM_EXTRA_LD_PRELOAD).
 overrides="${XDG_CONFIG_HOME:-$HOME/.config}/gaming-session/overrides.sh"
 if [ -r "$overrides" ]; then
   echo "gaming-session: sourcing $overrides"
   # shellcheck disable=SC1090
   . "$overrides"
 fi
-echo "gaming-session: ${mode_args[*]:-preferred output and mode} ${gamescope_args[*]}"
+echo "gaming-session: ${mode_args[*]:-preferred output and mode} ${gamescope_args[*]} -- steam ${steam_args[*]}"
 
 # hypridle (in the desktop session on tty1) only sees Hyprland's input, none
 # while this VT is in front: it would lock, blank and then suspend the machine
@@ -103,7 +115,7 @@ launch() {
     touch "$HOME/.local/share/Steam/.cef-enable-remote-debugging"
   fi
   gamescope --backend drm "${mode_args[@]}" "${gamescope_args[@]}" \
-    -- steam -gamepadui -steamos3 &
+    -- steam "${steam_args[@]}" &
   gamescope_pid=$!
   gamemoderun tail --pid="$gamescope_pid" -f /dev/null &
   steam-ui-watchdog "$gamescope_pid" &

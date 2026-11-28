@@ -1,0 +1,51 @@
+gamescope: PipeWire's requested_size_scale relative to Steam's screen, not the output
+
+Steam's game recording crops gamescope's stream to its own screen size (its
+Xwayland, server 0) times SPA_META_requested_size_scale. gamescope set that
+to capture width / output width, right only while Steam's screen is the
+output's size. Steam's gaming UI runs at 1080p on a 4K output, so recordings
+kept the top-left quarter: 1920x1080 of a 4K stream, or 960x540 of a 1080p
+one. Relative to server 0's width, the crop is the whole stream.
+Applies on top of gamescope-pipewire-max-size.patch.
+
+--- a/src/pipewire.cpp
++++ b/src/pipewire.cpp
+@@ -19,6 +19,9 @@
+ 
+ static LogScope pwr_log("pipewire");
+ 
++// The width of Steam's Xwayland screen (server 0), else the output's.
++extern uint32_t steamcompmgr_capture_reference_width();
++
+ static struct pipewire_state pipewire_state = { .stream_node_id = SPA_ID_INVALID };
+ static int nudgePipe[2] = { -1, -1 };
+ 
+@@ -228,7 +231,11 @@
+ 
+ 	float *requested_size_scale = (float *) spa_buffer_find_meta_data(spa_buffer, SPA_META_requested_size_scale, sizeof(*requested_size_scale));
+ 	if (requested_size_scale != nullptr) {
+-		*requested_size_scale = ((float)tex->width() / g_nOutputWidth);
++		// The client's coordinates are its own Xwayland's (Steam's: server 0),
++		// not the output's: Steam crops the stream to its screen size times
++		// this. Its gaming UI runs at 1080p on a 4K output, so a scale
++		// against the output had it keep a quarter of the picture.
++		*requested_size_scale = ((float)tex->width() / steamcompmgr_capture_reference_width());
+ 	}
+ 
+ 	struct spa_chunk *chunk = spa_buffer->datas[0].chunk;
+--- a/src/steamcompmgr.cpp
++++ b/src/steamcompmgr.cpp
+@@ -2874,6 +2874,13 @@
+ // Synthetic focus for the capture stream, connector fields never populated.
+ static global_focus_t s_PipewireFocus{};
+ 
++uint32_t steamcompmgr_capture_reference_width()
++{
++	gamescope_xwayland_server_t *server = wlserver_get_xwayland_server( 0 );
++	int nWidth = ( server && server->ctx ) ? server->ctx->root_width : 0;
++	return nWidth > 0 ? uint32_t( nWidth ) : g_nOutputWidth;
++}
++
+ static void paint_pipewire()
+ {
+ 	static struct pipewire_buffer *s_pPipewireBuffer = nullptr;

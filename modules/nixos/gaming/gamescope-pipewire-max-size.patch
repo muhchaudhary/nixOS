@@ -1,0 +1,71 @@
+gamescope: a cap on the PipeWire capture size, whatever the client requests
+(convars pipewire_max_width/height, e.g. env gamescope_pipewire_max_width=1920;
+also the size for a client that requests none).
+
+Steam's game recording requests the output's size (4K) but encodes at no
+more than its UI's resolution, 1080p, and on NVIDIA (no DMA-BUF) copies every
+frame through the CPU. Capped at 1080p, gamescope scales the capture on the
+GPU and the copy is a quarter the size. (The crop to the top-left corner was
+a separate bug: gamescope-pipewire-steam-scale.patch.)
+
+--- a/src/pipewire.cpp
++++ b/src/pipewire.cpp
+@@ -13,6 +13,7 @@
+ #include "main.hpp"
+ #include "pipewire.hpp"
+ #include "log.hpp"
++#include "convar.h"
+ 
+ #include <spa/debug/format.h>
+ 
+@@ -34,6 +35,14 @@
+ static uint32_t s_nOutputWidth;
+ static uint32_t s_nOutputHeight;
+ 
++// A cap on the capture size, whatever the client requests. Steam's game
++// recording requests the output's size but encodes at no more than its UI's
++// resolution (1080p on a 4K output), and over shared memory (no DMA-BUF, as
++// on NVIDIA) copies each frame through the CPU. Capped, gamescope scales the
++// capture on the GPU, and the copy is smaller.
++gamescope::ConVar<uint32_t> cv_pipewire_max_width{ "pipewire_max_width", 0, "Largest PipeWire capture width (0: no limit)." };
++gamescope::ConVar<uint32_t> cv_pipewire_max_height{ "pipewire_max_height", 0, "Largest PipeWire capture height (0: no limit)." };
++
+ static void destroy_buffer(struct pipewire_buffer *buffer) {
+ 	assert(buffer->buffer == nullptr);
+ 
+@@ -74,17 +83,29 @@
+ 	s_nCaptureWidth = s_nOutputWidth;
+ 	s_nCaptureHeight = s_nOutputHeight;
+ 
+-	if (s_nRequestedWidth > 0 && s_nRequestedHeight > 0 &&
+-	    (s_nOutputWidth > s_nRequestedWidth || s_nOutputHeight > s_nRequestedHeight)) {
++	uint32_t nRequestedWidth = s_nRequestedWidth;
++	uint32_t nRequestedHeight = s_nRequestedHeight;
++	if (cv_pipewire_max_width > 0 && cv_pipewire_max_height > 0) {
++		if (nRequestedWidth == 0 || nRequestedHeight == 0) {
++			nRequestedWidth = cv_pipewire_max_width;
++			nRequestedHeight = cv_pipewire_max_height;
++		} else {
++			nRequestedWidth = std::min<uint32_t>(nRequestedWidth, cv_pipewire_max_width);
++			nRequestedHeight = std::min<uint32_t>(nRequestedHeight, cv_pipewire_max_height);
++		}
++	}
++
++	if (nRequestedWidth > 0 && nRequestedHeight > 0 &&
++	    (s_nOutputWidth > nRequestedWidth || s_nOutputHeight > nRequestedHeight)) {
+ 		// Need to clamp to the smallest dimension
+-		float flRatioW = static_cast<float>(s_nRequestedWidth) / s_nOutputWidth;
+-		float flRatioH = static_cast<float>(s_nRequestedHeight) / s_nOutputHeight;
++		float flRatioW = static_cast<float>(nRequestedWidth) / s_nOutputWidth;
++		float flRatioH = static_cast<float>(nRequestedHeight) / s_nOutputHeight;
+ 		if (flRatioW <= flRatioH) {
+-			s_nCaptureWidth = s_nRequestedWidth;
++			s_nCaptureWidth = nRequestedWidth;
+ 			s_nCaptureHeight = static_cast<uint32_t>(ceilf(flRatioW * s_nOutputHeight));
+ 		} else {
+ 			s_nCaptureWidth = static_cast<uint32_t>(ceilf(flRatioH * s_nOutputWidth));
+-			s_nCaptureHeight = s_nRequestedHeight;
++			s_nCaptureHeight = nRequestedHeight;
+ 		}
+ 	}
+ 

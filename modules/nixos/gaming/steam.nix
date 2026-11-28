@@ -61,6 +61,28 @@ in {
   users.users.muhammad.extraGroups = ["gamemode"];
   programs.steam = {
     enable = true;
+    package = pkgs.steam.override {
+      # Steam's sandbox shares the host's /tmp: under gamescope (Gaming Mode),
+      # Steam asks gamescope for a screenshot at /tmp/steamXXXXXX.png and then
+      # reads it back; with a private /tmp it never finds the file (the
+      # shutter sound plays, nothing is saved).
+      privateTmp = false;
+      # The Steam client runs in a pressure-vessel container, which only
+      # brings in the host's GBM backends when it can find them: NixOS keeps
+      # them in /run/opengl-driver*/lib/gbm, where it doesn't look. Without
+      # NVIDIA's backend, game recording ("Couldn't create GBM device") falls
+      # back to copying every frame through the CPU. Each libgbm skips the
+      # other architecture's directory.
+      extraEnv.GBM_BACKENDS_PATH = "/run/opengl-driver/lib/gbm:/run/opengl-driver-32/lib/gbm";
+      # Hook for a library to preload into Steam (Gaming Mode on the desktop:
+      # steam-ui-fix.nix): the wrapper sets LD_PRELOAD itself (extest),
+      # overwriting the caller's, so it goes in front here.
+      extraProfile = ''
+        if [ -n "''${STEAM_EXTRA_LD_PRELOAD:-}" ]; then
+          export LD_PRELOAD="$STEAM_EXTRA_LD_PRELOAD''${LD_PRELOAD:+:$LD_PRELOAD}"
+        fi
+      '';
+    };
     extraCompatPackages = with pkgs; [
       proton-ge-bin
     ];
