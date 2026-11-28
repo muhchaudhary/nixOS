@@ -128,6 +128,11 @@ in {
   # mangohud provides mangoapp, which `--mangoapp` starts: the overlay behind
   # the Quick Access Menu's Performance Overlay Level slider, as on SteamOS.
   environment.systemPackages = [gaming-session desktopItem pkgs.mangohud steamos-session-select steam-http-loader steamHttpLoaderItem];
+  # gpu-screen-recorder: zero-copy NVENC screen recording (e.g. `-w HDMI-A-1`).
+  # The module adds the setcap wrapper for its KMS capture (gsr-kms-server), so
+  # recording a screen needs no prompt.
+  programs.gpu-screen-recorder.enable = true;
+
   # Steam runs inside its FHS env, so it needs the shims on its own PATH too.
   # gamescope-wsi: the Vulkan layer (enabled by gamescope for its clients) that
   # lets games hand gamescope HDR swapchains. Patched to only offer the HDR

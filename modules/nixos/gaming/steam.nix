@@ -74,10 +74,17 @@ in {
       # back to copying every frame through the CPU. Each libgbm skips the
       # other architecture's directory.
       extraEnv.GBM_BACKENDS_PATH = "/run/opengl-driver/lib/gbm:/run/opengl-driver-32/lib/gbm";
-      # Hook for a library to preload into Steam (Gaming Mode on the desktop:
-      # steam-ui-fix.nix): the wrapper sets LD_PRELOAD itself (extest),
-      # overwriting the caller's, so it goes in front here.
+      # The wrapper sets LD_PRELOAD itself (extest), overwriting the caller's.
+      # STEAM_NO_EXTEST (Gaming Mode): leave extest out. It only makes Steam
+      # Input's emulated mouse/keyboard (XTest) work on a Wayland desktop;
+      # gamescope's Xwayland takes XTest itself, and there extest panicked in
+      # XTestFakeButtonEvent (src/wayland.rs), aborting Steam.
+      # STEAM_EXTRA_LD_PRELOAD: a library to preload in front (Gaming Mode on
+      # the desktop: steam-ui-fix.nix).
       extraProfile = ''
+        if [ -n "''${STEAM_NO_EXTEST:-}" ]; then
+          unset LD_PRELOAD
+        fi
         if [ -n "''${STEAM_EXTRA_LD_PRELOAD:-}" ]; then
           export LD_PRELOAD="$STEAM_EXTRA_LD_PRELOAD''${LD_PRELOAD:+:$LD_PRELOAD}"
         fi

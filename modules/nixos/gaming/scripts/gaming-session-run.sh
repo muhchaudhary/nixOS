@@ -30,6 +30,10 @@ fi
 export STEAM_GAMESCOPE_NIS_SUPPORTED=1 STEAM_GAMESCOPE_FANCY_SCALING_SUPPORT=1
 # - HDR and VRR controls.
 export STEAM_GAMESCOPE_HDR_SUPPORTED=1 STEAM_GAMESCOPE_VRR_SUPPORTED=1
+# - No extest (the Steam package's profile, steam.nix): gamescope's Xwayland
+#   takes Steam Input's emulated mouse/keyboard itself, and extest panicked
+#   there on a controller click, aborting Steam.
+export STEAM_NO_EXTEST=1
 # - SDL games keep running when the overlay or Quick Access Menu takes focus.
 export SDL_VIDEO_MINIMIZE_ON_FOCUS_LOSS=0
 # - Links open in Steam's overlay browser, not the desktop's browser: from
@@ -72,14 +76,11 @@ if read -r name w h r <"$state/session-output" 2>/dev/null; then
 fi
 # --hide-cursor-delay: the cursor hides after 3 s idle, as on SteamOS.
 gamescope_args=(-e --xwayland-count 2 --mangoapp --hdr-enabled --hide-cursor-delay 3000)
-# -pipewire-dmabuf: game recording takes gamescope's capture as GPU buffers
-# (DMA-BUF), not copies through the CPU; Steam never tried DMA-BUF here
-# without it ("dmabuf: 0" in its streaming_log.txt).
-steam_args=(-gamepadui -steamos3 -pipewire-dmabuf)
+steam_args=(-gamepadui -steamos3)
 
 # Trial knob (no rebuild between tests): may replace gamescope_args or
-# steam_args (e.g. drop -pipewire-dmabuf), or unset variables from
-# /etc/gaming-mode/env (e.g. STEAM_EXTRA_LD_PRELOAD).
+# steam_args, or unset variables from /etc/gaming-mode/env (e.g.
+# STEAM_EXTRA_LD_PRELOAD).
 overrides="${XDG_CONFIG_HOME:-$HOME/.config}/gaming-session/overrides.sh"
 if [ -r "$overrides" ]; then
   echo "gaming-session: sourcing $overrides"
