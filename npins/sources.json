@@ -36,9 +36,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "3b8140d21fa0a70b1b38c2ed29853dfe686234a6",
-      "url": "https://github.com/nix-community/home-manager/archive/3b8140d21fa0a70b1b38c2ed29853dfe686234a6.tar.gz",
-      "hash": "sha256-Tp4Kh4R7ID1f2mMCDlb2PiFQ/DZZsnXB2u2juWN+TT4="
+      "revision": "8773bc13147634e7cbde7342487fb0ee6b16314c",
+      "url": "https://github.com/nix-community/home-manager/archive/8773bc13147634e7cbde7342487fb0ee6b16314c.tar.gz",
+      "hash": "sha256-FY7SCS7c+1abJPdoQfHdx0H/oWVH5HOeMYM5kRuYwd4="
     },
     "hyprland": {
       "type": "Git",
@@ -49,9 +49,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "423da96907feb3eef7ca4e06dc5cb69e9eec63a8",
-      "url": "https://github.com/hyprwm/Hyprland/archive/423da96907feb3eef7ca4e06dc5cb69e9eec63a8.tar.gz",
-      "hash": "sha256-Aw+xpiBtW4M1qLzdMXt2yflv8BYOX/J/6R2UZmiNfZo="
+      "revision": "ed339718c7570eccb0ee5e79d60a4932132c4b22",
+      "url": "https://github.com/hyprwm/Hyprland/archive/ed339718c7570eccb0ee5e79d60a4932132c4b22.tar.gz",
+      "hash": "sha256-bkUWYHqFVOTax9WD9X6VtiLzem86vV9StFgHxrqYzrM="
     },
     "hyprland-plugins": {
       "type": "Git",
@@ -62,9 +62,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "2e03a09a92ba8b0adcd2840a69d84ffc2174b886",
-      "url": "https://github.com/hyprwm/hyprland-plugins/archive/2e03a09a92ba8b0adcd2840a69d84ffc2174b886.tar.gz",
-      "hash": "sha256-8kWnBmEBXqyL/3EmHT/93RRdqb9FX8NxuIvmHEfQmDM="
+      "revision": "022d7597bca86e1af6208d2c627ec9da5466c412",
+      "url": "https://github.com/hyprwm/hyprland-plugins/archive/022d7597bca86e1af6208d2c627ec9da5466c412.tar.gz",
+      "hash": "sha256-44gt9txVEhOqWJ9tzCDzNQm553Vb91hHl+bPQV/xoZs="
     },
     "jovian": {
       "type": "Git",
@@ -75,9 +75,9 @@
       },
       "branch": "development",
       "submodules": false,
-      "revision": "1069ce1dcac046b565cae5c0b2e5c5596a15c709",
-      "url": "https://github.com/Jovian-Experiments/Jovian-NixOS/archive/1069ce1dcac046b565cae5c0b2e5c5596a15c709.tar.gz",
-      "hash": "sha256-Pf0DeTP/uSf05+tkmxi95r7owLfB92evtOVmJGGHmgM="
+      "revision": "0675c52b1fb3b358c5d4c835f8d879f1428f4c71",
+      "url": "https://github.com/Jovian-Experiments/Jovian-NixOS/archive/0675c52b1fb3b358c5d4c835f8d879f1428f4c71.tar.gz",
+      "hash": "sha256-3/5wIhAFoezOJL6gWHLlz+N4KEJxc4JlMnhjqwtTXm8="
     },
     "llm-agents": {
       "type": "Git",
@@ -88,9 +88,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "5330ee115c06d2b43f49e902130125eab579b22f",
-      "url": "https://github.com/numtide/llm-agents.nix/archive/5330ee115c06d2b43f49e902130125eab579b22f.tar.gz",
-      "hash": "sha256-b1GmfrMPoZ2ANkR0we9Q9KQN6n1e+vNyDqt1p4CNEAY="
+      "revision": "e9bd83900ed60d13f70c85a69de5d7e39d2fe2bd",
+      "url": "https://github.com/numtide/llm-agents.nix/archive/e9bd83900ed60d13f70c85a69de5d7e39d2fe2bd.tar.gz",
+      "hash": "sha256-ztHGYLB6srW8YYeEIFwNIkO5GxJb9gZnSoTh1c2t6d4="
     },
     "nilla": {
       "type": "Git",
@@ -140,9 +140,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "980a5716bcb59b3011382df13309553f27ea2b25",
-      "url": "https://github.com/fufexan/nix-gaming/archive/980a5716bcb59b3011382df13309553f27ea2b25.tar.gz",
-      "hash": "sha256-Ao87Pft+njjk6rc5MCRpWekU+WUI5MgZaUI/udBapbE="
+      "revision": "3c69433cdac6c3db5640d7718d202f7a884371f3",
+      "url": "https://github.com/fufexan/nix-gaming/archive/3c69433cdac6c3db5640d7718d202f7a884371f3.tar.gz",
+      "hash": "sha256-qThzHWYkNonv0/XyAphsK6cBZb4fHMru/4Kl8pf5CvU="
     },
     "nixos-hardware": {
       "type": "Git",
@@ -153,16 +153,16 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "33475966110df258f52d05ec4d4cd6394637cbb9",
-      "url": "https://github.com/nixos/nixos-hardware/archive/33475966110df258f52d05ec4d4cd6394637cbb9.tar.gz",
-      "hash": "sha256-glQAHvZGgBVjzGIWgIZYSf3X10gvtO2LPR4rtyP/Soc="
+      "revision": "ea392e95934155edf72f1caece1d6ba4d05cbcbb",
+      "url": "https://github.com/nixos/nixos-hardware/archive/ea392e95934155edf72f1caece1d6ba4d05cbcbb.tar.gz",
+      "hash": "sha256-cwreYPsXjb0jPbE1BJAugOc+xXi4UfH6U3WLJJ3NBdU="
     },
     "nixos-unstable": {
       "type": "Channel",
       "name": "nixos-unstable",
       "artifact": "nixexprs.tar.xz",
-      "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1125864.2786a2a72088/nixexprs.tar.xz",
-      "hash": "sha256-pAEASBc6wof0S58XcSEdZoQ2iFQDkCnZwH+wFLrkd1Q="
+      "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1132319.e713fda5ec9f/nixexprs.tar.xz",
+      "hash": "sha256-SBSMjrMszjivAkz/ppocNu6AF7GIxCeLJvV/V5C1fTg="
     },
     "sops-nix": {
       "type": "Git",
@@ -173,9 +173,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "7c637afdccdf9bcf35c4a2d67b58a77c1fd843a4",
-      "url": "https://github.com/Mic92/sops-nix/archive/7c637afdccdf9bcf35c4a2d67b58a77c1fd843a4.tar.gz",
-      "hash": "sha256-Y28AMB8lyKjASdJ0BVsR2AqR1cUsVuo8RVVpzHoECho="
+      "revision": "d5abe5e53200ad48254e8e6bd95e6cef94e66577",
+      "url": "https://github.com/Mic92/sops-nix/archive/d5abe5e53200ad48254e8e6bd95e6cef94e66577.tar.gz",
+      "hash": "sha256-2p8/wnENYHU2Z79Ir/rpq+V1sMI9mSD6xGAlvlbVBUY="
     },
     "spotifast": {
       "type": "Git",
@@ -186,9 +186,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "eaaf3c6c12be1f97bc0043a3686d9b407df216f8",
-      "url": "https://github.com/crmne/spotifast/archive/eaaf3c6c12be1f97bc0043a3686d9b407df216f8.tar.gz",
-      "hash": "sha256-JYzMT8MeGSca37XNcgAm3cw7dXYHfzKB1QYJMWw2TKg="
+      "revision": "b6e923d8456a2a98658ba0a4ef3ce89a14e37427",
+      "url": "https://github.com/crmne/spotifast/archive/b6e923d8456a2a98658ba0a4ef3ce89a14e37427.tar.gz",
+      "hash": "sha256-MmglvNUe//pCYexvGDLUtjfLtZ/B7IA6RH75sseZPKw="
     },
     "zen-browser": {
       "type": "Git",
@@ -199,9 +199,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "e2e4f8220406ce60d64395cfbf91e2189c894769",
-      "url": "https://github.com/0xc000022070/zen-browser-flake/archive/e2e4f8220406ce60d64395cfbf91e2189c894769.tar.gz",
-      "hash": "sha256-R2BZyn0NAM3maHw1GfzEtHFpUPAuJyg4t8I6Dbuzsjg="
+      "revision": "c7698fe8722342121891fa6a6ac1353264304075",
+      "url": "https://github.com/0xc000022070/zen-browser-flake/archive/c7698fe8722342121891fa6a6ac1353264304075.tar.gz",
+      "hash": "sha256-XmQRYmCd22MpWiwyFtuuDJuar4nennR0AlRgAdznQgQ="
     }
   },
   "version": 8
