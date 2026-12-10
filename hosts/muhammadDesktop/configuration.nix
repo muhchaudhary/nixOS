@@ -18,6 +18,7 @@
     gaming
     gamingSession
     deckyLoader
+    eac
     steamUiFix
     hyprland
     autologin

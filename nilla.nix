@@ -85,6 +85,7 @@ in
         gamingSession = ./modules/nixos/gaming/gaming-session.nix;
         gamingBrowser = ./modules/nixos/gaming/gaming-browser.nix;
         deckyLoader = ./modules/nixos/gaming/decky-loader.nix;
+        eac = ./modules/nixos/gaming/eac.nix;
         steamUiFix = ./modules/nixos/gaming/steam-ui-fix.nix;
 
         secrets = ./modules/nixos/secrets.nix;

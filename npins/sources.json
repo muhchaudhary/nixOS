@@ -13,6 +13,19 @@
       "url": "https://github.com/edolstra/nix-warez/archive/32a73188c4026cea3f8ed97078ace45bf9f7f578.tar.gz",
       "hash": "sha256-R0SImlpvVtp4gBCjWtrjyWlir2vMEs03XdVBJtsryUU="
     },
+    "eacnix": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "samos667",
+        "repo": "eacnix"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "f9b97b448fa2e8cb806f3ba542bdb75addc94dcb",
+      "url": "https://github.com/samos667/eacnix/archive/f9b97b448fa2e8cb806f3ba542bdb75addc94dcb.tar.gz",
+      "hash": "sha256-Iad9thJ9RM9z6KajIDRjHrHd0lEMm4GWqPjDS2oTL5U="
+    },
     "egpu-buddy": {
       "type": "Git",
       "repository": {
