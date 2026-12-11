@@ -25,13 +25,21 @@ wait_steam_gone() {
 
 had_steam=""
 
-# The mode gamescope should set: the desktop's for the pinned output (the TV,
-# /etc/gaming-mode/output), else the focused monitor's. Asked now, while
-# Hyprland drives the screens; the session reads it.
+# The mode gamescope should set: the desktop's resolution for the pinned output
+# (the TV, /etc/gaming-mode/output), else the focused monitor's, at the highest
+# refresh rate the output offers at that resolution. Not the desktop's current
+# rate: if the TV was asleep when Hyprland started, its EDID had no 4K@144,
+# Hyprland fell back to 60 Hz and keeps it after the TV wakes with the full
+# EDID. Asked now, while Hyprland drives the screens; the session reads it.
 output=$(cat /etc/gaming-mode/output 2>/dev/null || true)
 hyprctl monitors -j | jq -r --arg o "$output" \
   'first((.[] | select(.name == $o)), (.[] | select(.focused)))
-   | "\(.name) \(.width) \(.height) \(.refreshRate | round)"' >"$state/session-output" ||
+   | . as $m
+   | ([($m.availableModes // [])[]
+       | capture("^(?<w>[0-9]+)x(?<h>[0-9]+)@(?<r>[0-9.]+)Hz$")
+       | select((.w | tonumber) == $m.width and (.h | tonumber) == $m.height)
+       | .r | tonumber] + [$m.refreshRate] | max | round) as $r
+   | "\(.name) \(.width) \(.height) \($r)"' >"$state/session-output" ||
   rm -f "$state/session-output"
 
 # One Steam per user: the desktop one goes first, and comes back afterwards.
