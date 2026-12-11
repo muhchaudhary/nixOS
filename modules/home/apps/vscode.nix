@@ -37,6 +37,9 @@ in {
           inherit (insiders) url sha256;
         };
         inherit (insiders) version;
+        # isInsiders renames the binary but leaves mainProgram = "code"; Home Manager
+        # runs `getExe package --list-extensions` when the extension set changes.
+        meta = prevAttrs.meta // {mainProgram = "code-insiders";};
         postPatch =
           (prevAttrs.postPatch or "")
           + ''
