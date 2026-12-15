@@ -1,6 +1,6 @@
 {
-  "version": "1.150.0-insider",
-  "rev": "8d578c35358882e1372cc5bd96e1c3e4fdc28525",
-  "url": "https://vscode.download.prss.microsoft.com/dbazure/download/insider/8d578c35358882e1372cc5bd96e1c3e4fdc28525/code-insider-x64-1796616546.tar.gz",
-  "sha256": "bd0d4fe8e937a54e53141f52700de74fa4b298f5b64148bc3a9181dd9bfb47b3"
+  "version": "1.151.0-insider",
+  "rev": "29995c8b2db54a35ddb7b6c1fef20e4238828481",
+  "url": "https://vscode.download.prss.microsoft.com/dbazure/download/insider/29995c8b2db54a35ddb7b6c1fef20e4238828481/code-insider-x64-1797251690.tar.gz",
+  "sha256": "0c8bbf1603dad813902ea11a16a535a8d5f3f376f3d123a7cd10af16bb3d719e"
 }
