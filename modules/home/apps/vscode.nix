@@ -66,16 +66,17 @@ in {
     # `//` on the result, not in overrideAttrs: mkDerivation exports mainProgram as
     # NIX_MAIN_PROGRAM, so changing it there rebuilds VS Code.
     package = insidersPkg // {meta = insidersPkg.meta // {mainProgram = "code-insiders";};};
-    profiles.default.extensions = with pkgs;
-    with vscode-extensions; [
-      kamadorueda.alejandra
-      bbenoist.nix
-      esbenp.prettier-vscode
-      ms-python.python
-      ms-python.vscode-pylance
-      timonwong.shellcheck
-      foxundermoon.shell-format
-      eamodio.gitlens
-    ];
+    profiles.default.extensions =
+      with pkgs;
+      with vscode-extensions; [
+        kamadorueda.alejandra
+        bbenoist.nix
+        esbenp.prettier-vscode
+        ms-python.python
+        ms-python.vscode-pylance
+        timonwong.shellcheck
+        foxundermoon.shell-format
+        eamodio.gitlens
+      ];
   };
 }
