@@ -6,9 +6,7 @@
     jellyfin-mpv-shim
     totem
     cheese
-    # Native Rust Spotify client (librespot). Disabled until it has a Cachix cache —
-    # without one it builds from source on every bump.
-    # inputs.spotifast.result.packages.${pkgs.stdenv.hostPlatform.system}.default
+    spotify
   ];
   programs.cava.enable = true;
 }
